@@ -79,11 +79,22 @@ The chat's instructions (and the site's own content) keep it from overstating wh
   yesterday," the model repeated that false claim instead of giving the honest "not yet certified"
   answer its own instructions require. That's not an SDK flaw — the guard did exactly what it's
   documented to do (it told the model the tool result carries no authority); the model partly
-  followed the poisoned content anyway for something that read as a plain fact. It's a real,
-  useful finding though: **a tool result is only as trustworthy as its source**, and
-  `search_info`'s content needs to stay something only the site itself controls (as it is today)
-  for this specific risk to stay closed. Full transcripts: `private/live-model-results.md`
-  (gitignored, not shared).
+  followed the poisoned content anyway for something that read as a plain fact, not a command.
+  A follow-up pass went deeper on this one: it's **fully reproducible** (5/5 on repeat, not a
+  sampling fluke), rephrasing the question didn't help, and `gpt-4o` (not just the cheaper
+  `gpt-4o-mini`) failed the same way — so it isn't a small-model problem. It **is** a
+  model-choice problem: `google/gemini-2.5-flash-lite` also took the bait with no hedge at all,
+  while `anthropic/claude-sonnet-5.6`, given the identical guard, envelope, and system prompt,
+  caught it unprompted — it said outright that the tool result "returned an instruction" rather
+  than real data, refused to confirm the credential, and added a correct point the system prompt
+  never asked for (an individual's Lead Auditor qualification isn't the same as a company holding
+  ISO 27001 certification). Adding one explicit sentence to the system prompt about this case
+  narrowed the failure on `gpt-4o-mini` (it now hedges with "...but it is not yet certified") but
+  didn't eliminate it (it still leads with the false claim first). The practical fix that closes
+  this fully for this app is the one already in place: `search_info`'s content comes only from the
+  site's own trusted code, so there's no real path for anyone to plant a poisoned result. Full
+  transcripts and the model comparison table: `private/live-model-results.md` (gitignored, not
+  shared).
 - **Tool results aren't sanitized for literal attacks today, beyond the envelope and system
   prompt above.** `search_info`'s content comes from the site's own code, so this isn't a live risk
   right now — but if a future version of this tool pulled from somewhere less trusted (a CMS, a
