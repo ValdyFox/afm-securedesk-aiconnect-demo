@@ -9,7 +9,8 @@
     "deploy": "npm run build && wrangler deploy",
     "db:migrate:local": "wrangler d1 execute afm_securedesk --local --file=./migrations/0001_leads.sql",
     "db:migrate:remote": "wrangler d1 execute afm_securedesk --remote --file=./migrations/0001_leads.sql",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/**/*.test.ts"
   },
   "dependencies": {
     "@tanstack/react-router": "1.130.0",
