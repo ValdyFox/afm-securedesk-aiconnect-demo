@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { createRootRoute, HeadContent, Scripts, Outlet } from "@tanstack/react-router";
+import { AiConnect } from "@tensorpass/aiconnect";
+import { AiConnectProvider } from "@tensorpass/aiconnect-react";
 import appCss from "@/styles/app.css?url";
 
 const localBusinessSchema = {
@@ -55,13 +58,22 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  // AiConnect() checks for `window` itself and stays in its "checking" state when built during
+  // a server render, so it's safe to construct unconditionally here — no extra client-only
+  // guard is needed. `useState(() => ...)` makes one instance per component instance (not a
+  // module-level singleton), so a Cloudflare Worker that reuses its module scope across
+  // requests never shares one visitor's connection with another's.
+  const [aiConnectClient] = useState(() => new AiConnect());
+
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
-        <Outlet />
+        <AiConnectProvider client={aiConnectClient}>
+          <Outlet />
+        </AiConnectProvider>
         <Scripts />
       </body>
     </html>

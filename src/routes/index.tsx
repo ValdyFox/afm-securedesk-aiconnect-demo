@@ -16,6 +16,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { LeadForm } from "@/components/LeadForm";
 import { Footer } from "@/components/Footer";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
+import { AiChat } from "@/components/AiChat";
 
 export const Route = createFileRoute("/")({
   component: LandingPage,
@@ -47,6 +48,7 @@ function LandingPage() {
         <Footer />
       </div>
       <MobileStickyBar />
+      <AiChat />
     </>
   );
 }

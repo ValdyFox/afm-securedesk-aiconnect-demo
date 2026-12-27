@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@tensorpass/aiconnect-react/styles.css";
 
 /*
   Design system ported from the original single-file landing page demo.
@@ -334,4 +335,32 @@ footer { padding: 80px 28px 140px 52px; font-size: 13.5px; color: var(--text-mid
 
 @media (max-width: 380px) {
   .hero-mark { font-size: clamp(24px, 11vw, 36px); }
+}
+
+/* ---------- AI chat (TensorPass AI Connect) theme ---------- */
+/* AiChat.tsx wraps the popup in a div[data-aic-theme="dark"]; these overrides sit after the
+   @import above so they win the cascade on that same selector and make the chat match this
+   site's own black/monospace/signal-green palette instead of AI Connect's own dark theme. */
+[data-aic-theme="dark"] {
+  --aic-font: var(--font);
+  --aic-mono: var(--font);
+  --aic-ink: var(--text-lit);
+  --aic-muted: var(--text-mid);
+  --aic-surface: #0a0a0a;
+  --aic-ground: var(--bg);
+  --aic-border: var(--line);
+  --aic-accent: var(--signal);
+  --aic-accent-ink: #04120a;
+  --aic-cyan: var(--signal);
+  --aic-cyan-soft: #8fc2a4;
+  --aic-cyan-faint: #16261c;
+  --aic-halo: #16261c;
+  --aic-chip: #0a0a0a;
+  --aic-chip-ink: var(--text-lit);
+  --aic-stripe: #000000;
+  --aic-danger: var(--fail-text);
+  --aic-focus: var(--signal-blue);
+  --aic-field-edge: var(--text-dim);
+  --aic-backdrop: rgba(0, 0, 0, 0.72);
+  --aic-radius: 2px;
 }
