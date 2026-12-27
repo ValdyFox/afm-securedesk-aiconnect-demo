@@ -1,0 +1,15 @@
+name = "afm-securedesk"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# `main` and `[assets]` are intentionally omitted — @cloudflare/vite-plugin
+# detects the TanStack Start build output automatically. If a future plugin
+# version stops doing that for you, see its docs for the exact main/assets
+# paths to add back here.
+
+# TODO: run `wrangler d1 create afm_securedesk` and paste the real database_id below,
+# then run `npm run db:migrate:remote` to create the leads table.
+[[d1_databases]]
+binding = "LEADS_DB"
+database_name = "afm_securedesk"
+database_id = "TODO-paste-d1-database-id-here"
