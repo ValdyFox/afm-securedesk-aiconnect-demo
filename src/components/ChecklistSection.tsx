@@ -1,41 +1,4 @@
-const groups = [
-  {
-    name: "Physical security",
-    items: [
-      "Cameras cover entrances and the server room",
-      "Server cabinet stays locked",
-      "Visitors are logged at reception",
-    ],
-  },
-  {
-    name: "Network",
-    items: ["Wi-Fi is properly secured, guests kept separate", "Router password isn't still the factory default"],
-  },
-  {
-    name: "Computers",
-    items: [
-      "Every computer has antivirus running",
-      "Updates are installed, not postponed",
-      "Everyone logs in with their own account",
-    ],
-  },
-  {
-    name: "Data & backup",
-    items: ["Backups run on schedule, and actually restore", "A copy lives outside your office too"],
-  },
-  {
-    name: "People",
-    items: ["Staff know how to spot a phishing email", "Access is cut the day someone leaves"],
-  },
-  {
-    name: "Website & email",
-    items: [
-      "Your website has a valid security certificate",
-      "Your website software is kept up to date",
-      "Email and admin logins use two-factor",
-    ],
-  },
-];
+import { checklistGroups as groups } from "@/config/site";
 
 const auditScanLabels = groups.map((g) => g.name);
 

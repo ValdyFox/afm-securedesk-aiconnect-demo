@@ -119,6 +119,72 @@ export const faqs = [
   },
 ];
 
+// The 15-point checklist, grouped by area — shown on the page (ChecklistSection)
+// and read by the AI chat's search_info tool. Edit here only.
+export const checklistGroups = [
+  {
+    name: "Physical security",
+    items: [
+      "Cameras cover entrances and the server room",
+      "Server cabinet stays locked",
+      "Visitors are logged at reception",
+    ],
+  },
+  {
+    name: "Network",
+    items: ["Wi-Fi is properly secured, guests kept separate", "Router password isn't still the factory default"],
+  },
+  {
+    name: "Computers",
+    items: [
+      "Every computer has antivirus running",
+      "Updates are installed, not postponed",
+      "Everyone logs in with their own account",
+    ],
+  },
+  {
+    name: "Data & backup",
+    items: ["Backups run on schedule, and actually restore", "A copy lives outside your office too"],
+  },
+  {
+    name: "People",
+    items: ["Staff know how to spot a phishing email", "Access is cut the day someone leaves"],
+  },
+  {
+    name: "Website & email",
+    items: [
+      "Your website has a valid security certificate",
+      "Your website software is kept up to date",
+      "Email and admin logins use two-factor",
+    ],
+  },
+];
+
+// Why the check-up matters, by sector — shown on the page (SectorsSection) and
+// read by the AI chat's search_info tool. Edit here only.
+export const sectors = [
+  {
+    head: "Clinics & healthcare",
+    body: "Patient records, prescriptions and appointment data sit on a handful of front-desk PCs. A stolen laptop or an unlocked server cabinet can mean a breach you're legally on the hook for.",
+    focus: "Focus: data & backup, physical security",
+  },
+  {
+    head: "CA & accounting firms",
+    body: "You hold other people's financial lives — PANs, bank statements, GST filings. Client trust is the whole business, and one phishing email that gets through puts all of it at risk.",
+    focus: "Focus: people, network",
+  },
+  {
+    head: "Pharma",
+    body: "Regulated inventory, batch records and supplier data need to stay accurate and untampered. Physical access control and system uptime matter as much as the data itself.",
+    focus: "Focus: physical security, computers",
+  },
+  {
+    head: "SMEs & manufacturing",
+    body: "No IT team, no dedicated budget — just a business that can't afford a day of downtime or a leaked client list. The basics, done properly, cover most of the risk.",
+    focus: "Focus: website & email, computers",
+  },
+];
+
 export const sampleReport = {
   label: "Sample report — not a real client",
   client: "Navrang Dental Clinic",
